@@ -2,7 +2,7 @@
 
 Projet personnel de conception et de mise en place d'une infrastructure réseau d'entreprise, entièrement virtualisée avec GNS3 : un siège et une agence reliés par un lien WAN, avec segmentation en VLAN et routage dynamique entre les sites.
 
-> **État d'avancement** : les deux sites sont opérationnels (VLAN, passerelles, routage inter-VLAN), reliés par OSPF, et sortent sur Internet par un NAT au siège. Les configurations survivent à un redémarrage des routeurs. Le DHCP, le DNS, le filtrage entre VLAN (ACL) et le VPN site à site (WireGuard) sont en place sur les deux sites. La suite est détaillée dans la section « Suite du projet ».
+> **État d'avancement** : le projet est terminé. Les deux sites ont leurs VLAN, sont reliés par OSPF et par un tunnel WireGuard, sortent sur Internet par un NAT au siège, distribuent leurs adresses en DHCP avec un DNS, et filtrent les flux entre VLAN avec des règles iptables. Les configurations survivent à un redémarrage des routeurs. La supervision et la sauvegarde automatisée sont des pistes d'évolution (voir la section « Suite du projet »).
 
 ---
 
@@ -707,11 +707,17 @@ Le TTL de 64 vers la passerelle puis de 63 vers un autre VLAN montre que les paq
 
 ## 9. Suite du projet
 
+Étapes réalisées :
+
 - [x] Agence : sous-interfaces VLAN sur Agence-R2, configuration de Switch2 et des postes
 - [x] Routage dynamique OSPF entre les deux sites
-- [x] Rendre les VLAN persistants au démarrage
+- [x] Configurations persistantes au démarrage
 - [x] NAT vers un accès « Internet » simulé, avec route par défaut diffusée en OSPF
 - [x] DHCP et DNS (dnsmasq sur chaque routeur)
-- [x] Filtrage entre VLAN avec des ACL (iptables sur les deux routeurs)
+- [x] Filtrage entre VLAN avec des règles iptables sur les deux routeurs
 - [x] VPN site à site (WireGuard, tunnel complet pour l'agence)
-- [ ] Supervision et sauvegarde automatisée des configurations (sauvegarde manuelle déjà faite dans `configs/`)
+
+Pistes d'évolution, non réalisées :
+
+- [ ] Supervision des routeurs et des services (par exemple Zabbix ou Uptime Kuma)
+- [ ] Sauvegarde automatisée des configurations (elles sont pour l'instant copiées à la main dans `configs/`)
